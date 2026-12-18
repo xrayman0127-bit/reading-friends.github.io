@@ -11,7 +11,9 @@ const { post } = Astro.props;
 const basePath = import.meta.env.BASE_URL.endsWith("/")
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
-const commentsEndpoint = (import.meta.env.PUBLIC_STATICLAYER_ENDPOINT ?? "").trim().replace(/\/+$/, "");
+const configuredCommentsEndpoint = (import.meta.env.PUBLIC_STATICLAYER_ENDPOINT ?? "https://reading-friends-comments.xrayman0127-12c.workers.dev").trim();
+// Accept either the Worker origin or a mistakenly suffixed API base, but always mount from the origin.
+const commentsEndpoint = configuredCommentsEndpoint.replace(/\/+$/, "").replace(/\/api(?:\/comments)?$/i, "");
 const { Content } = await render(post);
 const bookCovers: Record<string, string> = {
   "thani-ithnayn-adham-sharqawi": "covers/thani-ithnayn-adham-sharqawi.svg",
